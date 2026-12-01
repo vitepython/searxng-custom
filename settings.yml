@@ -1,0 +1,34 @@
+# Custom SearXNG settings for search.pensandopanama.com
+#
+# Extends the upstream defaults rather than replacing them, so engine lists,
+# update checks and new defaults keep working across base-image upgrades.
+# Documentation: https://docs.searxng.org/admin/settings/
+use_default_settings: true
+
+general:
+  instance_name: "Pensando Search"
+  # Required by the wikipedia/wikidata/openstreetmap engines; without it they
+  # fail to register at startup.
+  contact_url: "https://pensandopanama.com"
+
+search:
+  # Upstream defaults to [html] only. The json format is what Hermes Agent's
+  # searxng web backend consumes; without it every API call returns 403.
+  formats:
+    - html
+    - json
+
+server:
+  # Placeholder only. The real secret is injected at runtime via the
+  # SEARXNG_SECRET env var, which overrides this value. The image will
+  # REFUSE to boot if this placeholder is still in effect, so SEARXNG_SECRET
+  # must be set in the container app.
+  # Never commit a real secret to this file.
+  secret_key: "ultrasecretkey"
+  image_proxy: true
+  # No rate limiting: this instance is served to automated clients
+  # (Hermes Agent) as well as the owner's browser.
+  limiter: false
+
+ui:
+  default_locale: "en"
